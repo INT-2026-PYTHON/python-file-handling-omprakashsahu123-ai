@@ -40,3 +40,19 @@ Explanation:
 =================================================
 
 """
+vowels = "aeiou"
+count = 0
+with open("sowpods.txt", "r") as f:
+    for line in f:
+        word = line.strip().lower()
+        found_all = True
+        for vowel in vowels:
+            if vowel not in word:
+                found_all = False
+                break
+
+        if found_all:
+            print(word)
+            count += 1
+
+print("Total words with all vowels:", count)

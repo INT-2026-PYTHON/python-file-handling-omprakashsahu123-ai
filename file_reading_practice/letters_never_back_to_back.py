@@ -53,3 +53,20 @@ Sorted -> ['b', 'd', 'e', 'h', 'k', 'm', 'n',
 =================================================
 
 """
+seen = set()
+doubled = set()
+
+with open("sowpods.txt", "r") as f:
+    for line in f:
+        word = line.strip().lower()
+        for ch in word:
+            seen.add(ch)
+
+        for i in range(len(word) - 1):
+            if word[i] == word[i + 1]:
+                doubled.add(word[i])
+
+answer = sorted(seen - doubled)
+
+print("Letters that never appear back-to-back:")
+print(answer)
