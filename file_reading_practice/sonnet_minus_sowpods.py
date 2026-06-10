@@ -58,3 +58,24 @@ After sorting -> ['a', 'compare', 'i', 'to'].
 =================================================
 
 """
+sowpods_set = set()
+
+with open("sowpods.txt", "r") as f:
+    for line in f:
+        word = line.strip().lower()
+        sowpods_set.add(word)
+
+unique_words = []
+
+with open("sonnet_words.txt", "r") as f:
+    for line in f:
+        word = line.strip().lower()
+        if word not in sowpods_set:
+            unique_words.append(word)
+
+unique_words.sort()
+
+print("Words in sonnet but not in sowpods:")
+print(unique_words)
+
+print("Total:", len(unique_words))
